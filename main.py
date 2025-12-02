@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Depends, HTTPException, status
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from typing import List
 from database import get_db, create_tables
@@ -19,6 +20,15 @@ app = FastAPI(
     title=settings.app_name,
     description="A FastAPI trading system with PostgreSQL and Moving Average strategy",
     version="1.0.0"
+)
+
+# enable CORS for frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],  # Vue dev server
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 

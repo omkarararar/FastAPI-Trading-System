@@ -9,24 +9,15 @@ logger = logging.getLogger(__name__)
 
 
 def parse_datetime(value):
-    """Try to parse datetime from different formats"""
+    """Parse datetime from known format"""
     if isinstance(value, datetime):
         return value
     elif isinstance(value, str):
-        # try common date formats
-        formats = [
-            '%Y-%m-%d %H:%M:%S',
-            '%Y-%m-%d',
-            '%d-%m-%Y',
-            '%d/%m/%Y',
-            '%Y/%m/%d'
-        ]
-        for fmt in formats:
-            try:
-                return datetime.strptime(value, fmt)
-            except ValueError:
-                continue
-        raise ValueError(f"Unable to parse datetime: {value}")
+        # Use known datetime format directly
+        try:
+            return datetime.strptime(value, '%Y-%m-%d %H:%M:%S')
+        except ValueError as e:
+            raise ValueError(f"Unable to parse datetime '{value}': {e}")
     else:
         raise ValueError(f"Invalid datetime type: {type(value)}")
 

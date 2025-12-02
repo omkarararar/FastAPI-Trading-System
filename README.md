@@ -29,6 +29,7 @@ docker-compose exec api python load_data.py
 
 ### Running Locally
 
+**Backend:**
 ```bash
 # install stuff
 pip install -r requirements.txt
@@ -42,6 +43,21 @@ python load_data.py
 # Run application
 uvicorn main:app --reload
 ```
+
+**Frontend Dashboard:**
+```bash
+# Navigate to frontend directory
+cd frontend
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Access dashboard at http://localhost:3000
+```
+
 
 ## API Endpoints
 
@@ -173,6 +189,17 @@ FastAPI Trading System/
 ├── Dockerfile            # Docker configuration
 ├── docker-compose.yml    # Docker Compose setup
 ├── .env                  # Environment variables
+├── .gitignore            # Git ignore rules
+├── frontend/             # Vue.js dashboard
+│   ├── src/
+│   │   ├── App.vue       # Main Vue component
+│   │   ├── main.js       # Entry point
+│   │   └── style.css     # Styles
+│   ├── public/
+│   │   └── tradicon.ico  # Favicon
+│   ├── index.html        # HTML template
+│   ├── package.json      # Node dependencies
+│   └── vite.config.js    # Vite configuration
 └── tests/                # Test suite
     ├── test_validation.py
     ├── test_strategy.py
